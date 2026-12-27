@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Christmas Feud</title>
+  <defs>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="#f73539"/><stop offset="1" stop-color="#910621"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff8b9"/><stop offset="1" stop-color="#ffad22"/>
+    </linearGradient>
+  </defs>
+  <path d="M4 18Q11 17 12 10Q32 2 52 10Q53 17 60 18L58 46Q51 47 50 53L32 59L14 53Q13 47 6 46Z" stroke="url(#gold)" stroke-linejoin="round" stroke-width="4" fill="url(#red)"/>
+  <path d="M32 16L38 28L51 30L41 39L44 52L32 45L20 52L23 39L13 30L26 28Z" fill="#61051d"/>
+  <path d="M32 12L38 24L51 26L41 35L44 48L32 41L20 48L23 35L13 26L26 24Z" fill="url(#gold)"/>
+</svg>

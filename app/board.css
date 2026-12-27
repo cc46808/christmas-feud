@@ -1,0 +1,560 @@
+/* Christmas Feud audience board. Keep the scoring area inside the TV's safe area. */
+.tv-viewport {
+  --scale: calc(var(--tv-fit, 1) * var(--tv-zoom, 1));
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  align-items: center;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overflow: clip;
+  background:
+    url("/winter-stage.svg") center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 50% 28%, #194d9b 0%, #0c326e 40%, #071c47 75%, #040e28);
+}
+
+.tv-screen {transform:scale(var(--scale))}
+.tv-screen:not(.survey-stage) {
+  /* Center from the current height, even as Fast Money changes panels in WebKit. */
+  align-self:start;
+  top:50%;
+  transform:translateY(-50%) scale(var(--scale));
+  justify-self:center;
+  width:min(90%, 1350px);
+  min-height:0;
+  padding:0;
+  display:flow-root;
+  overflow:visible;
+}
+.tv-screen:not(.survey-stage) .score-header {margin-top:0}
+.tv-screen .intro-roster {max-width:100%}
+.tv-viewport > .connection-banner {position:absolute;top:0;left:0;right:0}
+
+.tv-screen.survey-stage {
+  --rail: min(88vw, 157vh);
+  display: grid;
+  grid-template-rows: 17vh minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  height: 100vh;
+  min-height: 0;
+  padding: 4.5vh 0 4vh;
+}
+
+.survey-stage .score-header {
+  grid-template-columns: minmax(0,1fr) 26% minmax(0,1fr);
+  gap: 2%;
+  width: var(--rail);
+  margin: 0;
+  max-width: none;
+}
+
+/* Place teams in the two cells left open by the logo at either orientation. */
+.survey-stage .team-score {grid-area:auto}
+.survey-stage .score-logo {grid-area:1 / 2;margin:0}
+.survey-stage .score-logo .marquee-logo { width: min(100%, 34vh) }
+
+.tv-screen .team-score {
+  position: relative;
+  background:
+    linear-gradient(174deg, #ffffff17, transparent 55%) padding-box,
+    linear-gradient(#194886, #0a2354) padding-box,
+    linear-gradient(160deg, #d8edff, #5489cf 50%, #88befa) border-box;
+  border: max(2px, .28vh) solid transparent;
+  box-shadow: inset 0 2px 2px #bbddff30, inset 0 -4px 0 #05112d6b, 0 5px 14px #0004;
+}
+.tv-screen .team-score.active-team {
+  background:
+    linear-gradient(174deg, #ffffff1c, transparent 55%) padding-box,
+    linear-gradient(#2159aa, #0b285e) padding-box,
+    linear-gradient(160deg, #ffdf87, #fff1a9 34%, #db8019 72%, #ffea98) border-box;
+  box-shadow: 0 0 18px #fbb64133, inset 0 3px 8px #ffffff12;
+}
+.survey-stage .team-score {
+  align-self: center;
+  min-height: 10.6vh;
+  padding: 1vh min(1.65vw, 3vh);
+  gap: 1vw;
+  border-radius: 1.9vh;
+}
+.survey-stage .team-score span {
+  font-size: min(1.86vw, 3.3vh);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.survey-stage .team-score span[data-long] { font-size: min(1.45vw, 2.55vh) }
+.survey-stage .team-score strong {
+  color: #ffdb80;
+  font-size: min(3.7vw, 6.6vh);
+  line-height: 1.1;
+  text-shadow: 0 3px 0 #240f1255;
+}
+.survey-stage .tv-main {
+  display: grid;
+  width: var(--rail);
+  grid-template-rows: 8.5vh minmax(0,1fr) 13.5vh;
+  min-height: 0;
+}
+/* The gear tracks the footer without being magnified or pushed off screen. */
+.tv-viewport[data-survey] .tv-settings-trigger {
+  right: max(4vw, 50% - min(44vw, 78.5vh) * var(--scale));
+  bottom: max(4vh, 50% - 40vh * var(--scale) - 22px);
+}
+.tv-main .round-meta {
+  gap: min(2vw, 3.6vh);
+  font-size: min(1.35vw, 2.4vh);
+  font-weight: bold;
+  margin: 0;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: #f5f9ff;
+  text-shadow: 0 2px 4px #061436;
+}
+.tv-main .round-meta span:nth-child(2) { color: #ffd77b }
+.tv-main .round-meta > span+span::before {
+  content: "✦";
+  color: #ffdc8c;
+  margin-right: min(2vw, 3.6vh);
+}
+.tv-main .round-meta::before,.tv-main .round-meta::after {
+  content:"";
+  width: min(10vw, 18vh);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffd77baa);
+}
+.tv-main .round-meta::after {transform:scaleX(-1)}
+
+/* The break occupies the same three rows as the survey, including its light rails. */
+.intermission {text-align:center}
+.intermission .round-meta span {color:#ffdc80}
+.break-message {
+  height:100%;
+  display:grid;
+  grid-template:minmax(0,1fr) / 25% minmax(0,1fr) 25%;
+  place-items:center;
+  background:radial-gradient(ellipse at 50% 15%,#1d519e,#0a2b65 60%,#05183b);
+  border: max(1px, .25vh) solid #799ed3;
+  border-radius:min(1.8vw,3.25vh);
+  box-shadow:inset 0 .7vh 1.5vh #010713bf;
+}
+.break-copy {
+  display:grid;
+  gap:min(1.5vw,2.6vh);
+  min-width:0;
+  text-wrap:balance;
+}
+.break-snow {
+  width:51%;
+  height:64%;
+  color:#b8e6ff;
+  filter:drop-shadow(0 0 .85vh #85dcff6b);
+}
+.break-message h1 {
+  margin:0;
+  font:700 min(4.05vw,7.2vh)/1.1 Georgia,serif;
+  color:#fff3da;
+  text-shadow:0 .45vh .6vh #03143699;
+}
+.break-message p {margin:0;font-size:min(2vw,3.55vh);color:#d6e7ff}
+.break-note {
+  align-self:center;
+  margin:0;
+  padding:0 52px;
+  font-size:min(1.55vw,2.75vh);
+  color:#c1d5f4;
+  text-wrap:balance;
+}
+
+/* Outside a survey, the content normally sets the stage height. Keep that
+   measured height during a break so the centered header stays in place. */
+.tv-screen:not(.survey-stage)[data-break] {
+  height:var(--stage-height,85vh);
+  display:grid;
+  grid-template:auto minmax(0,1fr) / minmax(0,1fr);
+}
+.tv-screen:not(.survey-stage)[data-break] .score-header {width:100%}
+.tv-screen:not(.survey-stage) .intermission {
+  container-type:size;
+  display:grid;
+  grid-template:1fr 5fr 1.3fr / minmax(0,1fr);
+  min-height:0;
+  width:100%;
+  margin:0;
+}
+
+/* The lamps repeat only on the four rails, never behind a tile or through an edge. */
+.lit-board {
+  --edge: min(1.6vw, 2.85vh);
+  --lamps: radial-gradient(circle, #ffffe6 0 14%, #ffe881 17%, #ffae33 22%, #ffa72455 29%, transparent 61%);
+  position: relative;
+  border-radius: min(3.6vw, 6.4vh);
+  padding: var(--edge);
+  border: max(2px, .55vh) solid transparent;
+  background: linear-gradient(#17437c, #091c46 52%, #0d3170) padding-box,
+    linear-gradient(#fff3b8, #eba339 15%, #fff1a7 48%, #ad5a14 86%, #ffd272) border-box;
+  box-shadow: 0 0 0 .38vh #061533, 0 .75vh 0 .25vh #04122d, 0 2vh 4vh #02091685, inset 0 0 1vh #020a1e;
+  min-height: 0;
+}
+.lit-board::before,.lit-board::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.lit-board::before {
+  inset: 0 calc(1.25 * var(--edge));
+  background: var(--lamps) left top, var(--lamps) left bottom;
+  background-size: calc(1.28 * var(--edge)) var(--edge);
+  background-repeat: round no-repeat;
+}
+.lit-board::after {
+  inset: calc(1.3 * var(--edge)) 0;
+  background: var(--lamps) left top, var(--lamps) right top;
+  background-size: var(--edge) calc(1.28 * var(--edge));
+  background-repeat: no-repeat round;
+}
+.tv-answer-grid {
+  --row-gap: 1.42vh;
+  --tile-border: max(1px, .25vh);
+  height: 100%;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--row-gap) min(1.5vw, 2.65vh);
+  background: linear-gradient(#051635, #081b40);
+  border: max(1px, .25vh) solid #95bdeb;
+  padding: 1.9vh;
+  border-radius: min(1.8vw, 3.25vh);
+  box-shadow: inset 0 .7vh 1.5vh #010713bf;
+}
+.tv-answer-grid[data-slots="6"] {
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  /* Keep the badges at their four-row size, allowing for one extra gap and border pair. */
+  --badge-row-height: calc((300% - var(--row-gap) - 2 * var(--tile-border)) / 4);
+}
+.tv-answer {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  min-height:0;
+  position:relative;
+  border-radius: min(1vw,1.75vh);
+  border: var(--tile-border) solid transparent;
+  background:
+    radial-gradient(ellipse at 50% 0%, #6ab8ff40, transparent 70%) padding-box,
+    linear-gradient(#2767b8, #13418e 49%, #0f3478 50%, #0c2861) padding-box,
+    linear-gradient(#99cdff, #487ec9 60%, #77a8ea) border-box;
+  box-shadow: inset 0 .4vh .45vh #94d8ff42, inset 0 -.6vh 1.2vh #03143b99, 0 .45vh 0 #030e25;
+}
+.tv-answer.blank {
+  background:
+    linear-gradient(#194884, #11346b 49%, #0b2a5a 50%, #091f47) padding-box,
+    linear-gradient(#7299cc, #375d9b 60%, #527ab9) border-box;
+}
+.tv-answer:not(.revealed)::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:linear-gradient(115deg,transparent 9%,#b9e5ff08 9% 18%,transparent 18% 21%,#b9e5ff08 21% 24%,transparent 24%);
+}
+.rank-pill {
+  position:relative;
+  flex:none;
+  display:grid;
+  place-items:center;
+  height:min(calc(.75 * var(--badge-row-height, 100%)), 11vh);
+  aspect-ratio:1.93;
+  border-radius:50%;
+  color:#0a214c;
+  background:
+    radial-gradient(ellipse 70% 65% at 50% 12%, #fffdd6, transparent 75%),
+    linear-gradient(#ffdb6f, #ffcf58 54%, #ffc249 55%, #f6a625);
+  box-shadow: inset 0 .34vh .2vh #ffffdd, inset 0 -.45vh .2vh #aa520c,
+    0 0 0 .32vh #082254, 0 .62vh .8vh #020a2470;
+}
+.rank-pill svg {
+  position:absolute;
+  top:50%;
+  left:50%;
+  height:61%;
+  width:auto;
+  transform:translate(-50%,-50%);
+  filter:drop-shadow(0 1px 0 #fff5be);
+}
+.mini-board .rank-pill {height:38px}
+
+.tv-answer.revealed {
+  justify-content:space-between;
+  animation:answer-in .32s ease-out;
+  background: linear-gradient(#2b69b7,#103477) padding-box,
+    linear-gradient(#addefe,#4981cc) border-box;
+  text-transform:uppercase;
+  font-weight:800;
+  font-size:min(2.05vw,3.65vh);
+  color:white;
+}
+.tv-answer .answer-text {
+  overflow-wrap:anywhere;
+  font-size:.85em;
+  line-height:1.08;
+  padding:0 min(1.4vw,2.35vh);
+  text-shadow:0 .23vh .25vh #00123d;
+}
+.tv-answer [data-size="medium"] {font-size:.72em}
+.tv-answer [data-size="long"] {font-size:.5em}
+.tv-answer b {
+  display:grid;
+  place-items:center;
+  color:#ffdc7b;
+  align-self:stretch;
+  min-width:min(6.4vw,11.36vh);
+  font-size:min(3vw,5.33vh);
+  padding:0 .5vw;
+  background:linear-gradient(#0e2e62,#061b46);
+  border-left:2px solid #6791cb;
+  border-radius:0 1.4vh 1.4vh 0;
+}
+.round-stats {
+  display:grid;
+  grid-template-columns:45% 55%;
+  align-items:center;
+  border-radius:1.65vh;
+  background:
+    radial-gradient(ellipse at 50% 120%, #204e924d, transparent 80%),
+    #041431;
+  border:1px solid #34598b;
+  box-shadow:inset 0 .3vh .9vh #0007;
+}
+.round-bank,.round-strikes {
+  position:relative;
+  text-align:center;
+  display:grid;
+  place-items:center;
+  gap:.7vh;
+  font-size:min(1.12vw,2vh);
+  letter-spacing:.18em;
+  font-weight:700;
+  color:#bdcff3;
+  text-transform:uppercase;
+  line-height:1.05;
+}
+.round-bank::after {
+  content:"";
+  position:absolute;
+  right:0;
+  height:90%;
+  width:2px;
+  background:linear-gradient(transparent,#517ab8 40% 60%,transparent);
+}
+.round-bank b {
+  color:#ffdc78;
+  line-height:1;
+  letter-spacing:.02em;
+  font-size:min(3.65vw,6.45vh);
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 0 1.8vh #ffad283b;
+}
+.strike-counter {display:flex;gap:.9vw}
+.strike-counter span {
+  width:min(3.7vw,6.4vh);
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  border-radius:25%;
+  background:#0f2752;
+  border:2px solid #264671;
+  color:#456999;
+}
+.strike-counter svg {width:82%;height:82%}
+.strike-counter .on {
+  border-color:#ff827d;
+  color:#fff4e5;
+  background:linear-gradient(#f23848,#b20923);
+  box-shadow:0 0 1.6vh #ff2b367d;
+}
+.board-bottom {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:2vw;
+  padding-top:1.5vh;
+}
+.board-bottom p {
+  display:flex;
+  align-items:center;
+  gap:.7em;
+  margin:0;
+  text-align:center;
+  color:#e3efff;
+  font-weight:600;
+  font-size:min(1.6vw,2.85vh);
+  padding-right:calc(44px + 1.2vw);
+  line-height:1.15;
+  overflow-wrap:anywhere;
+}
+.board-bottom p svg {color:#ffdb78;flex:none;width:1.22em;height:1.22em}
+.board-bottom .round-stats {width:44%;flex:none;padding:.7vh 0}
+.countdown {
+  --diameter: min(44vh, 68vw);
+  display: grid;
+  place-items:center;
+  position:relative;
+  width:var(--diameter);
+  height:var(--diameter);
+  border-radius:50%;
+  margin:4.5vh auto;
+  background:radial-gradient(ellipse at 50% 25%,#18407f,#061639 72%);
+  box-shadow:0 .7vh 2vh #031836, inset 0 0 0 1px #5780bf;
+  color:#ffda78;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 .5vh 0 #061434;
+}
+.countdown svg {position:absolute;width:100%;height:100%;transform:rotate(-90deg)}
+.countdown span {font-size:calc(.35 * var(--diameter));line-height:1;transform:translateY(-6%)}
+.countdown small {position:absolute;bottom:22%;font-size:calc(.052 * var(--diameter));letter-spacing:.2em;color:#d4e7ff;text-transform:uppercase}
+.tv-fast .timer-caption {font-size:clamp(16px,1.7vw,28px);font-weight:bold;color:#ffe3a5}
+.tv-fast .fm-step {margin-top:3vh;text-align:center;display:flex;gap:1vw;justify-content:center}
+.tv-fast .fm-step span {width:clamp(26px,3.9vw,72px);height:7px;border-radius:5px;background:#385e99}
+.tv-fast .fm-step .current {background:#ffd574;box-shadow:0 0 16px #ffcf5c77}
+
+.fm-display-row .answer-tile b.fm-top-answer {
+  grid-auto-flow:column;
+  justify-content:center;
+  column-gap:3px;
+  background:linear-gradient(170deg,#fff2a8 0%,#ffda63 42%,#ffb630 100%);
+  color:#091e42;
+  border-left-color:#ffe89a;
+  box-shadow:inset 0 2px 0 #fff7c9,inset 0 -2px 0 #db8520;
+}
+@media (max-width:750px) {
+  .fm-board .fm-display-row .answer-tile b {min-width:56px}
+  .fm-top-answer svg {width:11px;height:11px}
+}
+
+/* Preserve the same rank positions on phones. */
+@media (max-aspect-ratio: 1/1) {
+  .tv-viewport {background-size:cover,cover}
+  .tv-viewport[data-survey] .tv-settings-trigger {
+    right:max(4vw, 50% - 46vw * var(--scale));
+    bottom:max(16px, 50% - (var(--stage-height, 100vh) * .5 - 50px) * var(--scale) - 22px);
+  }
+  .tv-screen.survey-stage {--rail:92vw;display:block;height:auto;min-height:0;padding:20px 0 32px}
+  .survey-stage .score-header {margin:0 auto 16px;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .survey-stage .score-logo {grid-column:1/-1}
+  .survey-stage .score-logo .marquee-logo {width:min(48vw,215px)}
+  .survey-stage .team-score {min-height:60px;padding:9px;gap:6px}
+  .survey-stage .team-score span, .survey-stage .team-score span[data-long] {font-size:clamp(13px,2.9vw,20px)}
+  .survey-stage .team-score strong {font-size:clamp(20px,5vw,38px)}
+  .survey-stage .tv-main {display:block;margin:auto}
+  .tv-screen.survey-stage[data-break] {
+    display:grid;
+    grid-template-rows:auto minmax(0,1fr);
+    height:var(--stage-height,auto);
+  }
+  .survey-stage .tv-main.intermission {display:grid;grid-template-rows:auto var(--panel-height,1fr) 1fr;margin:0 auto}
+  .survey-stage .intermission .round-meta {margin-top:2px}
+  .break-message {border-radius:12px}
+  .survey-stage .break-message {
+    grid-template:minmax(0,1fr) auto / repeat(2,minmax(0,1fr));
+    padding:0 4% 5%;
+    min-height:220px;
+  }
+  .survey-stage .break-copy {grid-area:2 / 1 / 3 / -1;gap:6px}
+  .break-message h1 {font-size:clamp(28px,7vw,54px);text-wrap:balance}
+  .break-message p {font-size:clamp(15px,3vw,24px);text-wrap:balance}
+  .break-note {font-size:clamp(13px,2.7vw,22px);margin:24px 0}
+  .tv-main .round-meta {font-size:clamp(10px,2.45vw,17px);gap:1.6vw;letter-spacing:.05em;margin:18px 0}
+  .tv-main .round-meta::before, .tv-main .round-meta::after {display:none}
+  .tv-main .round-meta > span+span::before {margin-right:1.6vw}
+  .lit-board {--edge:12px;border-radius:24px;border-width:3px}
+  .tv-answer-grid {--row-gap:7px;--row-height:clamp(54px,15vw,90px);height:auto;gap:var(--row-gap);padding:7px;border-radius:12px}
+  .tv-answer {min-height:var(--row-height);border-radius:8px}
+  .tv-answer-grid[data-slots="6"] .tv-answer {min-height:calc((4 * var(--row-height) + var(--row-gap)) / 3)}
+  .tv-answer.revealed {font-size:clamp(12px,2.95vw,20px)}
+  .tv-answer-grid .tv-answer .answer-text[data-size] {font-size:inherit;padding:6px}
+  .tv-answer b {min-width:18%;padding:0 4px;font-size:clamp(16px,4vw,32px);border-radius:0 7px 7px 0}
+  .tv-answer .rank-pill {height:clamp(37px,9vw,58px)}
+  .board-bottom .round-stats {width:100%;padding:10px 0}
+  .round-bank, .round-strikes {font-size:clamp(11px,2.6vw,16px)}
+  .tv-main .round-stats .round-bank b {font-size:clamp(26px,6vw,42px)}
+  .tv-main .round-stats .strike-counter span {width:clamp(26px,6vw,42px)}
+  .board-bottom {flex-direction:column;padding-top:18px}
+  .tv-main .board-bottom p {min-height:36px;justify-content:center;width:100%;font-size:clamp(14px,3.5vw,20px)}
+}
+
+/* Fast Money, introductions and the finale have different amounts of space
+   under the scores. Size the message before the TV applies its overall zoom. */
+.tv-screen:not(.survey-stage) .intermission .round-meta {
+  margin:0;
+  font-size:clamp(10px,1.5vw,16px);
+  font-size:min(3cqw,6.5cqh,22px);
+}
+.tv-screen:not(.survey-stage) .intermission .lit-board {
+  --edge:clamp(6px,1.2vw,14px);
+  border-radius:calc(2.25 * var(--edge));
+}
+@supports (container-type:size) {
+  .tv-screen:not(.survey-stage) .intermission .lit-board {--edge:min(3cqw,5cqh,21px)}
+}
+.tv-screen:not(.survey-stage) .break-message {
+  border-radius:var(--edge);
+}
+.tv-screen:not(.survey-stage) .break-copy {gap:6px;gap:min(2cqh,1cqw)}
+.tv-screen:not(.survey-stage) .break-message h1 {
+  font-size:clamp(18px,3vw,38px);
+  font-size:min(4.5cqw,16cqh);
+}
+.tv-screen:not(.survey-stage) .break-message p {
+  font-size:clamp(11px,1.5vw,19px);
+  font-size:min(2.4cqw,7cqh,30px);
+  line-height:1.25;
+}
+@container (max-aspect-ratio: 3/2) {
+  .tv-screen:not(.survey-stage) .break-message {
+    grid-template:minmax(0,1fr) auto / repeat(2,minmax(0,1fr));
+    padding:0 4% 4%;
+  }
+  .tv-screen:not(.survey-stage) .break-copy {grid-area:2 / 1 / 3 / -1}
+  .tv-screen:not(.survey-stage) .break-message h1 {font-size:7.2cqw}
+  .tv-screen:not(.survey-stage) .break-message p {font-size:3.9cqw}
+}
+.tv-screen:not(.survey-stage) .break-note {
+  font-size:clamp(12px,1.5vw,17px);
+  font-size:min(3.5cqw,6.5cqh,24px);
+  margin:0;
+  padding:0 3%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv-answer.revealed {animation:none}
+}
+
+/* Keep the current game and the way to switch together, beyond the sound choices. */
+.audio-gate .tv-ready-game {
+  max-width:min(90vw,680px);color:#d7e4fa;font-size:clamp(17px,2.5vh,23px);
+  line-height:1.25;overflow-wrap:anywhere;text-wrap:balance;
+}
+.tv-ready-pairing {
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:12px 24px;border-top:1px solid #3c5476;padding:18px 8px 0;
+}
+.tv-ready-pairing span {display:flex;align-items:center;gap:10px;font-size:16px;color:#c2d3ea}
+.tv-ready-pairing b {font-size:22px;letter-spacing:.1em;color:#ffda8c;line-height:1.2}
+.tv-ready-pairing button {font-size:15px;background:#142947;border-color:#547093}
+.tv-ready-pairing button:hover,.tv-ready-pairing button:focus-visible {background:#25446d}
+.tv-code-entry {padding:clamp(20px,5vh,60px) 24px}
+.tv-code-entry .marquee-logo {width:min(100%,46vh,360px)}
+.tv-code-entry input {font-size:20px}
+@media (max-height:620px) {
+  .audio-gate {gap:12px;padding:16px;justify-content:safe center}
+  .audio-gate .marquee-logo {width:min(44vw,32vh)}
+  .audio-gate .tv-ready-game {margin-bottom:0}
+  .tv-ready-pairing {padding-top:10px}
+  .tv-code-entry h1 {margin:14px 0 6px;font-size:32px}
+  .tv-code-entry form {margin-bottom:16px}
+  .tv-code-entry .field {margin:10px 0 14px}
+}

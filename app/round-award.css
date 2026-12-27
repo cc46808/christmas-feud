@@ -1,0 +1,86 @@
+/* The prize flies in viewport coordinates, outside the board's scale transform. */
+.award-stage {
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:10;
+  display:grid;grid-template:100% / 100%;place-items:center;
+}
+.award-stage>* {grid-area:1/1}
+.award-backdrop {
+  position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(ellipse at center,#164daefa 0%,#0b2776f7 30%,#061947ee 55%,#03102dab 86%);
+}
+.award-rays {
+  position:absolute;top:50%;left:50%;width:125vmin;height:125vmin;
+  background:repeating-conic-gradient(#b4edff24 0deg,transparent 7deg 16deg);
+  mask-image:radial-gradient(circle,#000 12%,transparent 69%);
+  -webkit-mask-image:radial-gradient(circle,#000 12%,transparent 69%);
+  animation:award-rays 6s linear infinite;
+}
+@keyframes award-rays {
+  from {transform:translate(-50%,-50%) rotate(-8deg)}
+  to {transform:translate(-50%,-50%) rotate(64deg)}
+}
+.award-caption,.award-team {
+  position:absolute;left:5%;width:90%;text-align:center;
+  text-shadow:0 .35vh .1vh #000746,0 0 2vh #051432;color:#fff9df;
+}
+.award-caption {
+  bottom:73%;display:flex;align-items:center;justify-content:center;gap:2vmin;
+  font-size:min(4vh,5vw);font-weight:800;text-transform:uppercase;letter-spacing:.16em;
+}
+.award-caption::before,.award-caption::after {
+  content:"";display:block;width:10vmin;height:.45vh;
+  background:linear-gradient(to right,transparent,#ffda82);border-radius:50%;
+}
+.award-caption::after {transform:scaleX(-1)}
+.award-team {top:72%;font-size:min(6.3vh,6.6vw);font-weight:800;line-height:1.1;text-wrap:balance;overflow-wrap:anywhere}
+.award-amount {position:relative;will-change:transform;transform-origin:50% 50%}
+.award-gold {display:block;overflow:visible;filter:drop-shadow(0 1.1vh 1vh #02032594)}
+.award-glint {
+  position:absolute;top:-7%;left:36%;width:10vmin;height:10vmin;
+  background:#fff;clip-path:polygon(50% 0,56% 42%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 42%);
+  animation:award-glint .65s .24s ease-in-out both;
+}
+.award-glint:last-child {top:60%;left:auto;right:-2%;animation-delay:.64s;width:7vmin;height:7vmin}
+@keyframes award-glint {
+  0% {opacity:0;transform:rotate(-40deg) scale(.15)}
+  45% {opacity:1;transform:rotate(5deg) scale(1.2)}
+  100% {opacity:0;transform:rotate(65deg) scale(0)}
+}
+
+.award-impact {position:relative;width:0;height:0;visibility:hidden}
+.award-sparks {visibility:visible}
+.award-sparks::before {
+  content:"";position:absolute;width:18vmin;height:18vmin;left:-9vmin;top:-9vmin;
+  background:radial-gradient(circle,#fff 3%,#fff4a7d6 15%,#ffb62573 43%,transparent 70%);
+  animation:award-flash .35s ease-out both;
+}
+@keyframes award-flash {from{transform:scale(.25)}to{transform:scale(1.65);opacity:0}}
+.award-sparks i {
+  position:absolute;top:0;left:0;background:#fff4ad;width:.65vmin;height:2.6vmin;
+  border-radius:65%;box-shadow:0 0 .8vmin .2vmin #ff9900;
+  animation:award-spark .48s cubic-bezier(.18,.68,.3,1) both;
+}
+@keyframes award-spark {
+  from {transform:rotate(var(--angle)) translateY(-1vmin)}
+  to {transform:rotate(var(--angle)) translateY(calc(-1 * var(--distance))) scale(.22);opacity:0}
+}
+
+.tv-screen .team-score.award-landed {animation:award-hit .64s ease-out both}
+@keyframes award-hit {
+  0% {transform:scale(.96);box-shadow:0 0 6vmin #ffce39,inset 0 0 4vmin #fff0b0}
+  19% {transform:scale(1.065);box-shadow:0 0 3vmin #ffc43e,inset 0 0 2vmin #ffbb36}
+  46% {transform:scale(.985)}
+  70% {transform:scale(1.015)}
+  100% {transform:scale(1)}
+}
+.team-score .score-reel {
+  display:flex;flex-shrink:0;overflow:hidden;height:1.1em;line-height:1.1;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.score-reel i {
+  position:relative;display:block;width:1ch;height:1.1em;font-style:normal;text-align:center;
+}
+.score-reel i::after {content:attr(data-next);position:absolute;top:100%;left:0;width:100%}
+@media (prefers-reduced-motion:reduce) {
+  .award-stage {display:none}
+}

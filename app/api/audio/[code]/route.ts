@@ -1,0 +1,3 @@
+import {env} from "cloudflare:workers";
+import {codeRow,json,failure} from "@/lib/server";
+export async function GET(req:Request,{params}:{params:Promise<{code:string}>}){try{const row=await codeRow((await params).code);if(!row)return json({error:"Invalid display code"},404);const key=new URL(req.url).searchParams.get("key")||"";const sounds=JSON.parse(row.document).config.sounds;if(!Object.values(sounds).includes(key))return json({error:"Audio not found"},404);const obj=await env.BUCKET?.get(key);if(!obj)return json({error:"Audio not found"},404);return new Response(obj.body,{headers:{"Content-Type":obj.httpMetadata?.contentType||"audio/mpeg","Cache-Control":"private, max-age=3600","X-Content-Type-Options":"nosniff"}});}catch(e){return failure(e);}}

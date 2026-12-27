@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vite/
+.vinext/
+.wrangler/
+.next/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.log
+*.tsbuildinfo
+.DS_Store
+coverage/

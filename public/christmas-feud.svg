@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 448" role="img" aria-labelledby="title">
+  <title id="title">Christmas Feud</title>
+  <defs>
+    <linearGradient id="brass" x2="0" y2="1">
+      <stop stop-color="#fff9bf"/><stop offset=".35" stop-color="#ffb535"/><stop offset=".48" stop-color="#ffef9a"/>
+      <stop offset=".65" stop-color="#ec8a17"/><stop offset=".85" stop-color="#ffcc54"/><stop offset="1" stop-color="#a74709"/>
+    </linearGradient>
+    <linearGradient id="enamel" x2="0" y2="1">
+      <stop stop-color="#f13238"/><stop offset=".45" stop-color="#c01129"/><stop offset="1" stop-color="#76071c"/>
+    </linearGradient>
+    <linearGradient id="foil" x2="0" y2="1">
+      <stop stop-color="#fffcd5"/><stop offset=".45" stop-color="#ffe077"/><stop offset=".47" stop-color="#ffcc48"/>
+      <stop offset=".82" stop-color="#ffac28"/><stop offset="1" stop-color="#ffe26b"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2="0" y2="1">
+      <stop stop-color="#2fce8c"/><stop offset="1" stop-color="#046050"/>
+    </linearGradient>
+    <radialGradient id="berry" cx=".35" cy=".24" r=".74">
+      <stop stop-color="#ff9b68"/><stop offset=".4" stop-color="#fb362e"/><stop offset="1" stop-color="#b10025"/>
+    </radialGradient>
+    <path id="glint" d="M0-34Q3-4 26 0Q3 4 0 34Q-3 4-26 0Q-3-4 0-34"/>
+    <path id="plate" d="M49 186Q88 181 99 145Q450 -19 801 145Q812 181 851 186L839 341Q804 345 795 379Q609 390 450 424Q291 390 105 379Q96 345 61 341Z"/>
+    <g id="bulb">
+      <circle r="13" fill="#58051d"/><circle r="10" fill="#ffa123"/><circle r="7" fill="#fffcd7"/>
+    </g>
+    <g id="lights">
+      <use xlink:href="#bulb" x="83" y="214"/><use xlink:href="#bulb" x="86" y="248"/>
+      <use xlink:href="#bulb" x="89" y="282"/><use xlink:href="#bulb" x="92" y="316"/>
+    </g>
+    <path id="holly" d="M0 0Q-48 7-62-19Q-59-37-85-45Q-74-62-96-88Q-61-70-49-82Q-43-54-20-60Q-25-34-5-36Z"/>
+    <g id="sprig">
+      <g fill="url(#leaf)" stroke="#042c32" stroke-width="7">
+        <use xlink:href="#holly" transform="rotate(-23)"/>
+        <use xlink:href="#holly" transform="rotate(24) scale(.88 1)"/>
+      </g>
+      <path fill="#8ee19b" d="M-7-8Q-45-34-93-36Q-46-38-7-16ZM0-10Q-29-56-32-84Q-24-44 5-14Z"/>
+      <g fill="url(#berry)" stroke="#6f0b24" stroke-width="4">
+        <circle cx="-19" cy="-13" r="18"/><circle cx="10" cy="-25" r="16"/><circle cx="9" cy="3" r="19"/>
+      </g>
+    </g>
+    <!-- Hand-drawn script. Reuse the same connecting stroke for both s shapes. -->
+    <path id="s" fill-rule="evenodd" d="M4 79Q20 61 27 40C33 24 48 30 44 41C43 45 40 48 36 50C36 65 49 76 43 91Q50 88 60 74L65 79C60 91 49 99 36 102C19 116 -6 107 1 87C4 80 14 77 19 84C22 88 20 94 15 97C24 103 31 94 30 84L28 58Q18 75 8 86Z"/>
+    <g id="script" transform="translate(185 30) skewX(-12) scale(1.05 1.13)" fill-rule="evenodd">
+      <path d="M70 57C44 57 66 29 72 31C80-4 30 20 27 66C24 113 71 99 92 71L98 77C74 122 4 132 4 75C4 37 36 3 68 3C97 3 93 53 70 57Z"/>
+      <path d="M83 103L88 51C93 4 135-17 130 10Q125 37 104 58L103 66C114 43 147 32 142 69L139 90Q140 104 158 72L163 77C146 116 116 117 120 91L123 68C126 48 106 71 102 99Q99 110 83 103ZM104 47Q119 28 122 10Q109 16 104 47Z"/>
+      <path d="M150 83Q162 62 158 53C147 40 166 28 174 40Q177 44 174 51Q186 48 193 45L199 52C181 93 184 111 207 74L212 79C184 126 155 112 176 61L167 62Q163 73 154 86Z"/>
+      <path d="M203 56Q206 45 224 47L218 89C216 103 231 89 240 74L245 79C224 119 195 116 198 90ZM203 27C205 10 229 11 227 27C226 42 202 43 203 27Z"/>
+      <use xlink:href="#s" x="230"/>
+      <path d="M281 75L286 48L275 48Q274 38 289 36L293 17Q296 7 314 8L308 35L331 35Q330 45 306 47L299 87C297 103 315 93 326 73L331 79C313 113 274 123 280 84Z"/>
+      <path d="M318 103L325 55Q328 45 343 47L341 64C354 41 380 39 376 64C391 39 417 41 414 65L410 90C408 102 421 92 432 74L437 79C420 114 386 118 391 89L395 65C395 55 380 65 374 96Q372 109 355 105L360 65C361 54 342 69 337 99Q336 109 318 103Z"/>
+      <path d="M464 52Q467 43 484 48L478 88C477 104 495 84 502 74L507 79C495 103 466 120 460 96C440 121 415 107 421 81C426 52 451 37 464 52ZM461 63C459 45 439 70 440 88C443 106 462 78 461 63Z"/>
+      <use xlink:href="#s" x="490"/>
+    </g>
+    <!-- The four block letters follow the curve of the sign. -->
+    <g id="feud" fill-rule="evenodd">
+      <path d="M118 196L270 177L273 233L239 236L234 222L183 227L185 257L243 252L245 291L187 296L189 322L206 324L208 359L127 365L125 331L137 327L130 229L119 228Z"/>
+      <path d="M289 175L438 169L438 225L403 225L400 211L353 212L354 240L410 239L410 278L355 279L356 311L402 310L406 292L441 292L441 350L295 354L294 321L306 316L302 209L290 207Z"/>
+      <path transform="translate(21 7) scale(.96)" d="M456 169L536 171L535 205L523 209L521 286C520 321 570 323 571 287L574 211L560 207L561 172L638 177L637 210L624 213L620 292C616 380 467 376 470 287L472 208L456 205Z"/>
+      <path transform="translate(22 0) scale(.965 1)" d="M650 178L729 186Q796 191 791 259L788 305Q784 371 716 364L641 357L643 325L656 322L661 215L649 211ZM713 225L707 320L719 321Q737 322 738 301L741 250Q743 228 724 226Z"/>
+    </g>
+  </defs>
+  <g stroke-linejoin="round">
+    <use xlink:href="#plate" transform="translate(0 8)" fill="#4b1520" stroke="#230c1e" stroke-width="26"/>
+    <use xlink:href="#plate" fill="none" stroke="url(#brass)" stroke-width="24"/>
+    <use xlink:href="#plate" fill="url(#enamel)" stroke="#661423" stroke-width="6"/>
+    <path fill="#ea2b32" d="M61 196Q93 190 107 154Q450-3 793 154Q807 190 839 196L836 247Q450 163 64 247Z"/>
+    <use xlink:href="#lights"/><use xlink:href="#lights" transform="translate(900 0) scale(-1 1)"/>
+    <use xlink:href="#sprig" transform="translate(141 145) rotate(4)"/>
+    <use xlink:href="#sprig" transform="translate(759 145) scale(-1 1) rotate(4)"/>
+    <g fill="#ffe58a">
+      <use xlink:href="#glint" transform="translate(159 39) scale(.68)"/>
+      <use xlink:href="#glint" transform="translate(741 39) scale(.68)"/>
+      <use xlink:href="#glint" transform="translate(18 132) scale(.46)"/>
+      <use xlink:href="#glint" transform="translate(882 132) scale(.46)"/>
+    </g>
+    <use xlink:href="#script" stroke="#510b22" stroke-width="16" transform="translate(0 6)"/>
+    <use xlink:href="#script" stroke="#ae0c26" stroke-width="11"/>
+    <use xlink:href="#script" fill="#fff8d9"/>
+    <use xlink:href="#feud" transform="translate(0 11)" fill="#540e20" stroke="#490922" stroke-width="12"/>
+    <use xlink:href="#feud" transform="translate(0 7)" fill="#a84406" stroke="#a84406" stroke-width="3"/>
+    <use xlink:href="#feud" fill="url(#foil)" stroke="#fff2a8" stroke-width="4"/>
+    <g fill="url(#brass)">
+      <path d="M232 377L413 372L423 383ZM668 377L487 372L477 383Z"/>
+      <path d="M451 359L459 373L476 375L463 386L466 402L451 395L436 402L439 386L426 375L443 373Z"/>
+    </g>
+    <g fill="#fffde2">
+      <use xlink:href="#glint" transform="translate(267 179) scale(.67)"/>
+      <use xlink:href="#glint" transform="translate(754 332) scale(.6)"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="beam" x2="0.75" y2="1">
+      <stop stop-color="#60bdff" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#287bef" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#c8efff"/>
+      <stop offset=".13" stop-color="#75cbff" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#328dff" stop-opacity="0"/>
+    </radialGradient>
+    <path id="ray" d="M0 0V-40M-9-31L0-22L9-31M-5-15L0-10L5-15"/>
+    <g id="flake" fill="none" stroke="#8dcfff" stroke-linecap="round" stroke-width="3">
+      <use xlink:href="#ray"/><use xlink:href="#ray" transform="rotate(60)"/>
+      <use xlink:href="#ray" transform="rotate(120)"/><use xlink:href="#ray" transform="rotate(180)"/>
+      <use xlink:href="#ray" transform="rotate(240)"/><use xlink:href="#ray" transform="rotate(300)"/>
+    </g>
+    <g id="star">
+      <circle r="26" fill="url(#halo)"/>
+      <path fill="#fff9dc" d="M0-14Q1-1 11 0Q1 1 0 14Q-1 1-11 0Q-1-1 0-14"/>
+    </g>
+    <g id="side">
+      <g fill="url(#beam)">
+        <path d="M55 0H190L1020 735H815Z" opacity=".38"/>
+        <path d="M105 0H187L672 706H502Z" opacity=".42"/>
+        <path d="M97 0H163L1380 648H960Z" opacity=".25"/>
+      </g>
+      <ellipse cx="140" cy="-10" rx="175" ry="105" fill="url(#halo)" opacity=".53"/>
+      <g opacity=".24">
+        <use xlink:href="#flake" transform="translate(31 223) rotate(13) scale(1.25)"/>
+        <use xlink:href="#flake" transform="translate(601 54) rotate(-18) scale(.63)"/>
+        <use xlink:href="#flake" transform="translate(46 692) rotate(18) scale(.73)"/>
+        <use xlink:href="#flake" transform="translate(226 881) rotate(-15) scale(1.6)"/>
+        <use xlink:href="#flake" transform="translate(432 826) rotate(6) scale(.45)"/>
+      </g>
+      <use xlink:href="#star" transform="translate(444 195) scale(.58)"/>
+      <use xlink:href="#star" transform="translate(70 442) scale(.73)"/>
+      <use xlink:href="#star" transform="translate(375 853) scale(.58)"/>
+      <use xlink:href="#star" transform="translate(286 43) scale(.55)"/>
+      <use xlink:href="#star" transform="translate(120 838) scale(.82)"/>
+      <use xlink:href="#star" transform="translate(623 137) scale(.48)"/>
+    </g>
+  </defs>
+  <use xlink:href="#side"/>
+  <use xlink:href="#side" transform="translate(1600 0) scale(-1 1)"/>
+</svg>
