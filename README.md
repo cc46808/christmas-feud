@@ -2,7 +2,7 @@
 
 A two-screen Christmas game show built for a family gathering. The host runs the game from a phone. Everyone else sees a full-screen board on the TV, with each answer, point value and strike revealed on cue.
 
-[Play the game](https://christmas-fued-family-game.cc46808.chatgpt.site) · [See the project at Craig Carroll & Co.](https://craigcarroll.co/products#christmas-feud)
+[Play the game](https://christmas-fued-family-game.cc46808.chatgpt.site) · [Build the buzzers](https://github.com/cc46808/christmas-feud-buzzers) · [See the project at Craig Carroll & Co.](https://craigcarroll.co/products#christmas-feud)
 
 ![Two answers revealed on the TV with 77 points in the round bank](docs/board.jpg)
 
@@ -15,6 +15,12 @@ A two-screen Christmas game show built for a family gathering. The host runs the
 The eight-round game doubles the last four rounds. A third strike opens a steal attempt. After the award, the host can reveal the remaining answers from lowest to highest without changing the score. **Undo** restores the previous game state.
 
 Each team gets its own Fast Money set and two 60-second turns. The first player's results stay hidden during the second turn. The recap brings them back before the second player's reveals. A gold star marks a first-ranked survey match when its points appear.
+
+## Face-off buzzers
+
+I built a [two-button buzzer controller](https://github.com/cc46808/christmas-feud-buzzers) for the live game. When both players buzz in, a ten-LED strip shows who pressed first. Yellow sweeps right to left for Team A, green sweeps left to right for Team B, and amber signals a tie.
+
+The controller works independently. The host selects the winner on the phone in **Run the show**. You can also play without the hardware. The companion repository includes the Arduino firmware, wiring diagrams, tests and 3D-printable case.
 
 ## How the two screens work
 
